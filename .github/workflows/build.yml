@@ -24,8 +24,9 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: android-actions/setup-android@v3
-
+      # The Ubuntu runner ships the Android SDK (ANDROID_HOME); Gradle downloads the
+      # missing compileSdk platform itself. (android-actions/setup-android@v3 fails on
+      # current runners because its default "tools" package no longer exists.)
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Read version

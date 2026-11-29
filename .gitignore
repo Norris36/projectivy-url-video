@@ -22,9 +22,13 @@ misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
-# Keystore files
+# Keystore files (release key lives only in CI secrets and the maintainer's password manager)
 *.jks
 *.keystore
+*.p12
+
+# Local editor colours (managed in private_programming/colors.json)
+.vscode/
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json

@@ -16,6 +16,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Projectivy Wallpaper Provider"
-include(":sample")
+rootProject.name = "Projectivy URL Video"
+include(":app")
 include(":api")

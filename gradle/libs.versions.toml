@@ -1,11 +1,12 @@
 [versions]
 # SDK
-appId = "tv.projectivy.plugin.wallpaperprovider.sample"
+appId = "io.github.norris36.urlvideo"
 compileSdk = "37"
 minSdk = "23"
 targetSdk = "37"
-versionCode = "3"
-versionName = "1.10"
+# Bumped automatically by .githooks/pre-commit on every commit
+versionCode = "2"
+versionName = "0.1.1"
 
 # Kotlin
 kotlin = "2.3.21"  # https://github.com/JetBrains/kotlin/releases

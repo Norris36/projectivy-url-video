@@ -1,0 +1,11 @@
+#!/bin/sh
+# Bump the patch part of versionName and increase versionCode on every commit.
+f=gradle/libs.versions.toml
+name=$(sed -n 's/^versionName = "\([0-9]*\.[0-9]*\.[0-9]*\)"/\1/p' "$f")
+code=$(sed -n 's/^versionCode = "\([0-9]*\)"/\1/p' "$f")
+[ -z "$name" ] || [ -z "$code" ] && { echo "pre-commit: could not read version from $f"; exit 1; }
+major=${name%%.*}; rest=${name#*.}; minor=${rest%%.*}; patch=${rest#*.}
+sed -i.bak "s/^versionName = \".*\"/versionName = \"$major.$minor.$((patch + 1))\"/" "$f"
+sed -i.bak "s/^versionCode = \".*\"/versionCode = \"$((code + 1))\"/" "$f"
+rm -f "$f.bak"
+git add "$f"

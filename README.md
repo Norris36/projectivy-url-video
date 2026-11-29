@@ -1,46 +1,113 @@
-# Projectivy Plugin : Wallpaper Provider
+# URL Video Wallpaper for Projectivy 🎄
 
-This is a sample project for developing a wallpaper provider plugin for Projectivy Launcher.
-- /sample : sample code for the plugin service and its setting activity
-- /api : api used to communicate with Projectivy through AIDL (don't change it)
-- Version: 1
- 
-# Usage
-- Select "use this template" (right to the fork and start buttons) to fork this as a template
-- adapt the sample manifest according to your needs (at least modify the unique id)
-- customize the Wallpaper provider service and Settings fragment
+Turn your Android TV or Google TV home screen into a crackling fireplace, falling snow or twinkling Christmas lights.
 
-# Manifest parameters
-- apiVersion: api version used in your code. Projectivy will use it to detect if your plugin is compatible with its own code
-- uuid: unique id (format : UUID V4) used to identify your plugin. *You must generate one*
-- name: plugin name as displayed in Projectivy plugins list
-- settingsActivity: class name of your settings activity. Projectivy will launch it when users click on settings button
-- itemsCacheDurationMillis: how long should Projectivy keep the last wallpapers returned by this plugin before considering them expired
-- updateMode: int representing the events your plugin is interested in. This should be a combination of TIME_ELAPSED, NOW_PLAYING_CHANGED, CARD_FOCUSED, PROGRAM_CARD_FOCUSED, LAUNCHER_IDLE_MODE_CHANGED (check class WallpaperUpdateEventType)
+This is a free wallpaper plugin for [Projectivy Launcher](https://projectivylauncher.com/). It plays a video **straight from the web** as your home screen background, so you don't need to copy any file onto your TV stick. That makes it handy for small sticks with almost no storage and no USB port.
 
-# How it works
-## Timer event
-For standard wallpaper providers such as the stock Reddit wallpaper provider, the wallpapers will change according to time events.
-First, Projectivy will request wallpaper(s) to the provider selected in the settings, and keep them in cache for itemsCacheDurationMillis.
-Then, each X minutes (depending on user settings), Projectivy will refresh the wallpaper by fetching a random one in its cache.
-When itemsCacheDurationMillis has expired, Projectivy will ask the plugin again.
+- 🎅 **Built-in Christmas videos**: pick one with the remote. No typing.
+- 🔗 **Or any video link**: paste a direct MP4 link, for example one hosted on your own Home Assistant or NAS.
+- 📺 **No storage needed**: the video is streamed from its link.
 
-## Other events
-Other events might lead to wallpaper requests if you set the corresponding updateMode (in that case, there is no cache on Projectivy side, these events are considered dynamic and only the provider knows how to react).
-- card focused: each time a card is focused (used by the stock "dynamic colors" wallpaper provider)
-- program card focused: each time a program card is focused (used by the stock "current focused program" wallpaper provider)
-- now playing changed: each time the "now playing" metadata has changed (could be used to set wallpaper according to the music currently playing)
-- launcher idle mode changed: when Projectivy enters/exits launcher idle mode
+> Status: early release. Feedback and new presets are very welcome. Please [open an issue](https://github.com/Norris36/projectivy-url-video/issues).
 
-Each of these events will lead to a call to getWallpapers() depending on your updateMode. They will also provide this function an object containing details regarding this particular event (check the Event class for more details)
+## What you need
 
-# Hints
-- Be responsible : even though getWallpapers() isn't called from the UI thread, it doesn't mean you can waste precious device resources (keep in mind that many Android Tv devices have less memory or cpu power than most smartphones).
-- If you're fetching wallpapers from an external source, consider using an http cache to prevent flooding it with requests.
-- Don't request an update mode you won't use. This is particularly true with card focused events. Those requests might be sent each second or so when a user navigates in the launcher.
-- Take advantage of the itemsCacheDurationMillis to limit requests to your plugin and leverage Projectivy's cache (the stock "Reddit" wallpaper provider uses a 12h cache, meaning you will cycle through the same wallpapers for 12 hours before they are updated)
-- Don't send too many wallpapers to Projectivy: it will cache them and only use them for itemsCacheDurationMillis, so this will waste memory 
-- Respect authors : the wallpaper class allows you to define an author and source uri, fill them to give credit when possible
+1. An **Android TV or Google TV** device (TV, stick or box) running Android 6 or newer.
+2. **Projectivy Launcher**, free from Google Play.
+3. **Projectivy Premium**, a small one-time purchase inside Projectivy. Projectivy requires it for *any* external wallpaper plugin. It isn't a fee for this plugin, which is free.
 
-# Note
-This sample is provided as is. It is by no means perfect and should serve as a quick start.
+## Install (no computer needed)
+
+1. On the TV, install **Downloader** (by AFTVnews) from Google Play.
+2. Open Downloader and enter this address:
+   ```
+   https://github.com/Norris36/projectivy-url-video/releases/latest/download/projectivy-url-video.apk
+   ```
+3. When Android asks, allow Downloader to install unknown apps, then tap **Install**.
+
+<details>
+<summary>Install with a computer (ADB) instead</summary>
+
+Turn on developer options and network debugging on the TV, then:
+
+```sh
+adb connect <tv-ip-address>
+adb install -r projectivy-url-video.apk
+```
+</details>
+
+## Set it up
+
+1. Open **Projectivy Settings → Appearance → Wallpaper**.
+2. Choose **URL Video Wallpaper** as the wallpaper source.
+3. Open its settings and pick a video under **Christmas videos**, or paste your own link under **Custom video URL**.
+4. Optional: set the video wallpaper volume in Projectivy if you want the crackle, or mute it.
+
+Typing links with a TV remote is painful. Use the **Google TV app** on your phone as a keyboard, and paste the link there.
+
+## Get Christmas videos
+
+### 1. Built-in presets
+
+These are free to use. Their creators are credited here and inside Projectivy:
+
+| Video | Length | Quality | Creator | Licence |
+|---|---|---|---|---|
+| [Holiday Fireplace](https://archive.org/details/betv-16515bcm-fireplace-plain) | 30 min | 480p | BCTV / Internet Archive | CC BY-SA 3.0 |
+| [Christmas Bubble Lights](https://archive.org/details/ChristmasBubbleLight) | 31 s | 1080p | Jeffrey Beach (Beachfront Productions) | CC BY 3.0 |
+| [Snow Falling](https://archive.org/details/SnowFalling_201402) | 79 s | 1080p | Jeffrey Beach (Beachfront Productions) | CC BY 3.0 |
+| [Snow Falling Towards Camera](https://archive.org/details/SnowFallingTowardsCameraFreeStockFootage) | 50 s | 1080p | Jeffrey Beach (Beachfront Productions) | CC BY 3.0 |
+| [Fireplace, classic](https://archive.org/details/fireplace) | 4 min | 240p | Internet Archive community | Public domain |
+
+### 2. Find more free videos on the Internet Archive
+
+1. Search the [Internet Archive's movies](https://archive.org/search?query=christmas+fireplace&and%5B%5D=mediatype%3A%22movies%22) for "fireplace", "snow", "christmas lights" or "yule log".
+2. On the item page, check the **licence** (look for Public Domain or Creative Commons). Uploaders sometimes tag things wrongly, so use common sense.
+3. Under **Download options**, right-click the **MPEG4** or **h.264** file and copy the link. It looks like `https://archive.org/download/<item>/<file>.mp4`.
+4. Paste it under **Custom video URL**.
+
+### 3. Use your own video (Home Assistant, NAS, any web server)
+
+Any web server that serves a plain MP4 file works.
+
+**Home Assistant:**
+1. Put the video in the `www` folder of your Home Assistant config, e.g. `/config/www/christmas.mp4`. Restart Home Assistant if you just created the folder.
+2. Use the link `http://homeassistant.local:8123/local/christmas.mp4` (or your Home Assistant's IP address).
+3. ⚠️ Files in `www` are **not password protected**. Anyone on your network who knows the link can open them. That's fine for a fireplace video, but don't put private files there.
+
+**NAS or Raspberry Pi:** serve the folder with nginx, Caddy or your NAS's web server. Avoid Python's `http.server`, because it doesn't support the partial downloads (HTTP range requests) that video players use.
+
+### Video tips
+
+- **MP4 with H.264 video** (and AAC audio) is the safest format for TV devices.
+- **1080p is plenty.** Very high bitrates can stutter on cheap sticks over Wi-Fi.
+- Make sure the file can start playing before it has fully downloaded ("fast start"):
+  ```sh
+  ffmpeg -i input.mp4 -c copy -movflags +faststart christmas.mp4
+  ```
+
+## Add a preset
+
+Know a great, freely licensed winter or Christmas video? Add it to [`Presets.kt`](app/src/main/java/io/github/norris36/urlvideo/Presets.kt) and open a pull request. A preset must:
+
+- be public domain or Creative Commons that allows reuse, with the creator and licence filled in,
+- be a direct `https://` link to an H.264 MP4,
+- support range requests and have fast start. Internet Archive links do both.
+
+## Build from source
+
+```sh
+./gradlew :app:assembleDebug   # APK in app/build/outputs/apk/debug/
+```
+
+Every push to `dev` publishes a test build at
+`https://github.com/Norris36/projectivy-url-video/releases/download/dev-build/projectivy-url-video.apk`.
+Every merge to `main` publishes a normal release.
+
+Maintainers: release signing uses a key stored in GitHub Actions secrets. Run `scripts/setup-signing.sh` once to create it, and keep the key backed up. Android only installs updates signed with the same key.
+
+## Credits and licence
+
+- Built on the official [Projectivy wallpaper provider template](https://github.com/spocky/projectivy-plugin-wallpaper-provider) by spocky (Apache-2.0).
+- Preset videos belong to their creators and are used under the licences listed above.
+- This plugin is licensed under the [Apache License 2.0](LICENSE). It is not affiliated with Projectivy.

@@ -32,8 +32,26 @@ android {
         buildConfig = true
     }
 
+    // Release signing comes from CI secrets (see .github/workflows/build.yml).
+    // Without them, assembleRelease yields an unsigned APK; use assembleDebug locally.
+    val releaseKeystore = providers.environmentVariable("RELEASE_KEYSTORE_PATH").orNull
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storeType = "PKCS12"
+                storePassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("RELEASE_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         getByName("release") {
+            if (releaseKeystore != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isShrinkResources = true
             isMinifyEnabled = true
             proguardFiles(

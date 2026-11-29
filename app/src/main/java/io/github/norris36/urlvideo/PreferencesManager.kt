@@ -1,4 +1,4 @@
-package tv.projectivy.plugin.wallpaperprovider.sample
+package io.github.norris36.urlvideo
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -24,11 +24,21 @@ import kotlin.collections.component2
 import kotlin.collections.forEach
 import kotlin.collections.mapTo
 
+/**
+ * Stores the plugin settings (the chosen video URL) in Android shared preferences.
+ */
 object PreferencesManager {
-    private const val IMAGE_URL_KEY = "image_url_key"
+    private const val VIDEO_URL_KEY = "video_url_key"
 
     lateinit var preferences: SharedPreferences
 
+    /**
+     * Open the shared preferences for this app.
+     * ~~~
+     * - loads the default shared preferences for the given context
+     * ~~~
+     * returns Unit: nothing, the preferences field is set
+     */
     fun init(context: Context) {
         preferences = PreferenceManager.getDefaultSharedPreferences(context)
     }
@@ -41,12 +51,29 @@ object PreferencesManager {
         }
     }
 
+    /**
+     * Run a block of edits on the preferences and save them.
+     * ~~~
+     * - opens an editor
+     * - runs the given operation on it
+     * - applies the changes asynchronously
+     * ~~~
+     * returns Unit: nothing
+     */
     private inline fun SharedPreferences.edit(operation: (SharedPreferences.Editor) -> Unit) {
         val editor = this.edit()
         operation(editor)
         editor.apply()
     }
 
+    /**
+     * Save one preference value under a key.
+     * ~~~
+     * - picks the matching typed setter (String, Int, Boolean, Float, Long)
+     * - throws for unsupported types
+     * ~~~
+     * returns Unit: nothing
+     */
     operator fun set(key: String, value: Any?) =
         when (value) {
             is String? -> preferences.edit { it.putString(key, value) }
@@ -57,6 +84,14 @@ object PreferencesManager {
             else -> throw UnsupportedOperationException("Not yet implemented")
         }
 
+    /**
+     * Read one preference value by key.
+     * ~~~
+     * - picks the matching typed getter from the reified type
+     * - falls back to the given default (or a type default)
+     * ~~~
+     * returns T: the stored value or the default
+     */
     inline operator fun <reified T : Any> get(
         key: String,
         defaultValue: T? = null
@@ -70,14 +105,30 @@ object PreferencesManager {
             else -> throw UnsupportedOperationException("Not yet implemented")
         }
 
-    var imageUrl: String
-        get() = PreferencesManager[IMAGE_URL_KEY, "https://images.pexels.com/photos/462162/pexels-photo-462162.jpeg"]
-        set(value) { PreferencesManager[IMAGE_URL_KEY]=value }
+    /** The video URL handed to Projectivy; defaults to the first Christmas preset. */
+    var videoUrl: String
+        get() = PreferencesManager[VIDEO_URL_KEY, Presets.default.url].ifBlank { Presets.default.url }
+        set(value) { PreferencesManager[VIDEO_URL_KEY] = value.trim() }
 
+    /**
+     * Export all settings as JSON (Projectivy uses this to back up plugin settings).
+     * ~~~
+     * - converts every stored preference into a JSON object
+     * ~~~
+     * returns String: the settings as a JSON string
+     */
     fun export(): String {
         return convertSharedPreferencesToJson(preferences)
     }
 
+    /**
+     * Restore settings from a JSON string (Projectivy uses this to restore a backup).
+     * ~~~
+     * - parses the JSON and writes each value back
+     * - logs and swallows any error
+     * ~~~
+     * returns Boolean: true when the import succeeded
+     */
     fun import(prefs: String): Boolean {
         try {
             importPreferencesFromJson(preferences, prefs)
@@ -88,6 +139,14 @@ object PreferencesManager {
         return true
     }
 
+    /**
+     * Turn every stored preference into one JSON object.
+     * ~~~
+     * - maps Int, Long, Float, Boolean, String and String sets to JSON values
+     * - throws for any other type
+     * ~~~
+     * returns String: the JSON text
+     */
     private fun convertSharedPreferencesToJson(sharedPreferences: SharedPreferences): String {
         val prefsJsonObject = buildJsonObject {
             sharedPreferences.all.forEach { (key, value) ->
@@ -109,6 +168,15 @@ object PreferencesManager {
         return prefsJsonObject.toString()
     }
 
+    /**
+     * Write the values of a JSON object back into the preferences.
+     * ~~~
+     * - parses the JSON text
+     * - writes strings, booleans, numbers and string arrays with the matching setter
+     * - throws if the JSON is not an object or holds an unsupported value
+     * ~~~
+     * returns Unit: nothing
+     */
     private fun importPreferencesFromJson(sharedPreferences: SharedPreferences, jsonString: String) {
         val jsonElement = json.parseToJsonElement(jsonString)
 

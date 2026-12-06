@@ -44,6 +44,19 @@
             android:name=".SettingsActivity"
             android:exported="true" />
 
+        <!-- Screensaver: plays the chosen video when the TV is idle. On Google TV select it with
+             adb shell settings put secure screensaver_components io.github.norris36.urlvideo/.VideoDreamService -->
+        <service
+            android:name=".VideoDreamService"
+            android:exported="true"
+            android:label="@string/plugin_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
         <service
             android:name=".WallpaperProviderService"
             android:exported="true"

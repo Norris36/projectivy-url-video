@@ -36,6 +36,15 @@ android {
     // Without them, assembleRelease yields an unsigned APK; use assembleDebug locally.
     val releaseKeystore = providers.environmentVariable("RELEASE_KEYSTORE_PATH").orNull
     signingConfigs {
+        // Fixed, non-secret debug key (password "android") so every CI test build has the same
+        // signature and installs over the previous one without wiping the plugin's settings.
+        getByName("debug") {
+            storeFile = file("debug.p12")
+            storeType = "PKCS12"
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)

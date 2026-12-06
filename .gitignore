@@ -35,3 +35,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Fixed debug signing key (not secret, password "android"); release keys stay ignored
+!app/debug.p12

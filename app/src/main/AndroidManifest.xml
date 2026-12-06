@@ -24,9 +24,12 @@
         android:icon="@mipmap/ic_launcher"
         android:banner="@mipmap/ic_banner"
         android:theme="@style/Theme.ProjectivyWallpaperProvider">
+        <!-- The app icon opens the full-screen player; OK in the player opens the settings -->
         <activity
-            android:name=".SettingsActivity"
-            android:exported="true">
+            android:name=".PlayerActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -34,8 +37,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
-
         </activity>
+
+        <!-- Settings: opened by Projectivy (Configure) and from the player -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true" />
 
         <service
             android:name=".WallpaperProviderService"

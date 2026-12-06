@@ -15,6 +15,10 @@
     <string name="toast_saved">Saved. Projectivy will switch to the new video.</string>
     <string name="toast_invalid_url">That does not look like a web link (it must start with http:// or https://)</string>
 
+    <!-- Full-screen player (opened from the app icon) -->
+    <string name="player_hint">Press OK to pick another video · Back to leave</string>
+    <string name="player_error">This video could not be played. Press OK to pick another one.</string>
+
     <!-- Your own videos (a videos.json list on a home server such as a Raspberry Pi or Home Assistant) -->
     <string name="setting_my_videos_title">My videos</string>
     <string name="setting_my_videos_not_set">Add a video list link below to pick your own videos here</string>

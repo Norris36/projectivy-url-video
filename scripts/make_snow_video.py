@@ -171,7 +171,9 @@ def main() -> int:
     if args.music:
         cmd += ["-stream_loop", "-1", "-i", args.music, "-c:a", "aac", "-b:a", "160k", "-shortest"]
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high",
-            "-level", "4.1", "-pix_fmt", "yuv420p", "-g", "60", "-movflags", "+faststart", args.output]
+            "-level", "4.1", "-pix_fmt", "yuv420p", "-g", "60",
+            # fragmented MP4 with a seek index: a tiny header, so long videos start in ~2 s on TV sticks
+            "-movflags", "+frag_keyframe+empty_moov+default_base_moof+global_sidx", args.output]
 
     ffmpeg = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for frame in range(frames):

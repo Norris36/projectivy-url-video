@@ -117,6 +117,19 @@ object PreferencesManager {
 
     private const val MY_LIST_URL_KEY = "my_list_url_key"
 
+    /** The video last watched in the full-screen player or screensaver (to resume it). */
+    var lastWatchedUrl: String
+        get() = PreferencesManager[LAST_WATCHED_URL_KEY, ""]
+        set(value) { PreferencesManager[LAST_WATCHED_URL_KEY] = value }
+
+    /** Where playback of [lastWatchedUrl] stopped, in milliseconds. */
+    var lastWatchedPositionMs: Long
+        get() = PreferencesManager[LAST_WATCHED_POSITION_KEY, 0L]
+        set(value) { PreferencesManager[LAST_WATCHED_POSITION_KEY] = value }
+
+    private const val LAST_WATCHED_URL_KEY = "last_watched_url_key"
+    private const val LAST_WATCHED_POSITION_KEY = "last_watched_position_key"
+
     /**
      * Export all settings as JSON (Projectivy uses this to back up plugin settings).
      * ~~~

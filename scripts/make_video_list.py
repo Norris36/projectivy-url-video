@@ -25,7 +25,7 @@ def title_from_name(name: str) -> str:
     - replaces dashes and underscores with spaces
     - capitalises each word
     ~~~
-    returns str: the title, e.g. "rooftops-snow-carols.mp4" -> "Rooftops Snow Carols"
+    returns str: the title, e.g. "snowy-night_carols.mp4" -> "Snowy Night Carols"
     """
     stem = Path(name).stem.replace("-", " ").replace("_", " ")
     return " ".join(word.capitalize() for word in stem.split())

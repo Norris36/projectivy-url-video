@@ -79,11 +79,17 @@ jobs:
             --notes "Untested build from the dev branch (commit $GITHUB_SHA). For testing only; use the latest normal release for everyday use."
 
       # Stable release from main: newest is always at .../releases/latest/download/projectivy-url-video.apk
+      # Only ever release-signed: the debug key is public, so a debug-signed release would let anyone
+      # publish a fake "update" that installs over people's copy.
       - name: Publish release
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$SIGNING" != "release" ]; then
+            echo "::error::No release signing key in the repo secrets; refusing to publish a debug-signed release. Run scripts/setup-signing.sh."
+            exit 1
+          fi
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             echo "Release v$VERSION already exists, skipping."
           else

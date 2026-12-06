@@ -5,8 +5,8 @@ compileSdk = "37"
 minSdk = "23"
 targetSdk = "37"
 # Bumped automatically by .githooks/pre-commit on every commit
-versionCode = "6"
-versionName = "0.1.5"
+versionCode = "7"
+versionName = "0.1.6"
 
 # Kotlin
 kotlin = "2.3.21"  # https://github.com/JetBrains/kotlin/releases

@@ -23,6 +23,13 @@ object Presets {
 
     val christmas: List<Preset> = listOf(
         Preset(
+            title = "HD Fireplace (10 min loop)",
+            url = "https://github.com/Norris36/projectivy-url-video/releases/download/media-1/hd-fireplace-1080p.mp4",
+            author = "free video library (Wikimedia Commons)",
+            license = "CC BY 3.0",
+            sourcePage = "https://commons.wikimedia.org/wiki/File:Fantastic-fireplace-fire-chimney-hearth-_background_-_texture_-_motion_graphics_-_free_video_library.webm",
+        ),
+        Preset(
             title = "Holiday Fireplace (30 min)",
             url = "https://archive.org/download/betv-16515bcm-fireplace-plain/betv-16515bcm-fireplace-plain.mp4",
             author = "BCTV / Internet Archive",

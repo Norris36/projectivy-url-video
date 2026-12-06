@@ -1,11 +1,9 @@
 package io.github.norris36.urlvideo
 
 import android.graphics.Color
-import android.net.Uri
 import android.service.dreams.DreamService
 import android.view.Gravity
 import android.widget.FrameLayout
-import android.widget.VideoView
 
 /**
  * Android screensaver ("daydream") that plays the chosen video full screen on a loop, with sound.
@@ -14,14 +12,14 @@ import android.widget.VideoView
  */
 class VideoDreamService : DreamService() {
 
-    private var video: VideoView? = null
+    private var video: LoopingVideo? = null
 
     /**
      * Set up the screensaver window.
      * ~~~
      * - makes it full screen and non-interactive (a button press ends the screensaver)
      * - keeps the screen bright while it plays
-     * - adds a VideoView on a black background
+     * - puts the shared looping player on a black background
      * ~~~
      * returns Unit: nothing
      */
@@ -31,11 +29,11 @@ class VideoDreamService : DreamService() {
         isInteractive = false
         isFullscreen = true
         isScreenBright = true
-        val player = VideoView(this)
+        val player = LoopingVideo(this, "screensaver")
         video = player
         setContentView(FrameLayout(this).apply {
             setBackgroundColor(Color.BLACK)
-            addView(player, FrameLayout.LayoutParams(
+            addView(player.view, FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER))
         })
     }
@@ -44,16 +42,13 @@ class VideoDreamService : DreamService() {
      * Start playing when the screensaver begins.
      * ~~~
      * - loads the currently chosen video and loops it
-     * - on a playback error, keeps a black screen instead of crashing
+     * - on a playback error the screen stays black (the error is logged)
      * ~~~
      * returns Unit: nothing
      */
     override fun onDreamingStarted() {
         super.onDreamingStarted()
-        val player = video ?: return
-        player.setOnPreparedListener { mp -> mp.isLooping = true; player.start() }
-        player.setOnErrorListener { _, _, _ -> true }
-        player.setVideoURI(Uri.parse(PreferencesManager.videoUrl))
+        video?.play(PreferencesManager.videoUrl)
     }
 
     /**
@@ -64,7 +59,7 @@ class VideoDreamService : DreamService() {
      * returns Unit: nothing
      */
     override fun onDreamingStopped() {
-        video?.stopPlayback()
+        video?.release()
         super.onDreamingStopped()
     }
 }

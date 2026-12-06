@@ -5,8 +5,8 @@ compileSdk = "37"
 minSdk = "23"
 targetSdk = "37"
 # Bumped automatically by .githooks/pre-commit on every commit
-versionCode = "8"
-versionName = "0.1.7"
+versionCode = "9"
+versionName = "0.1.8"
 
 # Kotlin
 kotlin = "2.3.21"  # https://github.com/JetBrains/kotlin/releases
@@ -29,9 +29,14 @@ serializationJson = "1.11.0" # https://github.com/Kotlin/kotlinx.serialization/r
 # Leanback
 leanback = "1.2.0" # https://developer.android.com/jetpack/androidx/releases/leanback
 
+# Media3 (ExoPlayer) for the full-screen player and screensaver
+media3 = "1.10.1" # https://developer.android.com/jetpack/androidx/releases/media3
+
 [libraries]
 androidx-leanback = { module = "androidx.leanback:leanback", version.ref = "leanback" }
 androidx-preference-ktx = { module = "androidx.preference:preference-ktx", version.ref = "preference" }
+androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+androidx-media3-ui = { module = "androidx.media3:media3-ui", version.ref = "media3" }
 kotlin-bom = { group = "org.jetbrains.kotlin", name = "kotlin-bom", version.ref = "kotlin" }
 
 # Kotlinx

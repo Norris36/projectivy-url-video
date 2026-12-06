@@ -3,7 +3,6 @@ package io.github.norris36.urlvideo
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
-import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.KeyEvent
@@ -12,7 +11,6 @@ import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
-import android.widget.VideoView
 
 /**
  * Full-screen player opened from the app icon: plays the chosen video on a loop, with sound.
@@ -20,15 +18,14 @@ import android.widget.VideoView
  */
 class PlayerActivity : Activity() {
 
-    private lateinit var video: VideoView
+    private lateinit var video: LoopingVideo
     private lateinit var hint: TextView
 
     /**
      * Build the full-screen player.
      * ~~~
      * - keeps the screen on and hides the system bars
-     * - centres a VideoView on a black background, plus a short hint at the bottom
-     * - starts the chosen video
+     * - puts the shared looping player on a black background, plus a short hint at the bottom
      * ~~~
      * returns Unit: nothing
      */
@@ -37,7 +34,7 @@ class PlayerActivity : Activity() {
         PreferencesManager.init(this)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        video = VideoView(this)
+        video = LoopingVideo(this, "player")
         hint = TextView(this).apply {
             setText(R.string.player_hint)
             setTextColor(Color.WHITE)
@@ -47,7 +44,7 @@ class PlayerActivity : Activity() {
         }
         val root = FrameLayout(this).apply {
             setBackgroundColor(Color.BLACK)
-            addView(video, FrameLayout.LayoutParams(
+            addView(video.view, FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER))
             addView(hint, FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
@@ -70,12 +67,9 @@ class PlayerActivity : Activity() {
         super.onResume()
         hint.alpha = 1f
         hint.animate().alpha(0f).setStartDelay(HINT_MILLIS).setDuration(800).start()
-        video.setOnPreparedListener { player -> player.isLooping = true; video.start() }
-        video.setOnErrorListener { _, _, _ ->
+        video.play(PreferencesManager.videoUrl) {
             Toast.makeText(this, R.string.player_error, Toast.LENGTH_LONG).show()
-            true
         }
-        video.setVideoURI(Uri.parse(PreferencesManager.videoUrl))
     }
 
     /**
@@ -86,7 +80,7 @@ class PlayerActivity : Activity() {
      * returns Unit: nothing
      */
     override fun onPause() {
-        video.stopPlayback()
+        video.release()
         super.onPause()
     }
 

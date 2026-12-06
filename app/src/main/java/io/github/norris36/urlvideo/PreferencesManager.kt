@@ -110,6 +110,13 @@ object PreferencesManager {
         get() = PreferencesManager[VIDEO_URL_KEY, Presets.default.url].ifBlank { Presets.default.url }
         set(value) { PreferencesManager[VIDEO_URL_KEY] = value.trim() }
 
+    /** Address of the user's own video list (videos.json on a home server); empty when not set. */
+    var myListUrl: String
+        get() = PreferencesManager[MY_LIST_URL_KEY, ""]
+        set(value) { PreferencesManager[MY_LIST_URL_KEY] = value.trim() }
+
+    private const val MY_LIST_URL_KEY = "my_list_url_key"
+
     /**
      * Export all settings as JSON (Projectivy uses this to back up plugin settings).
      * ~~~

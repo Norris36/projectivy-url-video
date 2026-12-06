@@ -15,4 +15,16 @@
     <string name="toast_saved">Saved. Projectivy will switch to the new video.</string>
     <string name="toast_invalid_url">That does not look like a web link (it must start with http:// or https://)</string>
 
+    <!-- Your own videos (a videos.json list on a home server such as a Raspberry Pi or Home Assistant) -->
+    <string name="setting_my_videos_title">My videos</string>
+    <string name="setting_my_videos_not_set">Add a video list link below to pick your own videos here</string>
+    <string name="setting_my_videos_loading">Loading your videos…</string>
+    <string name="setting_my_videos_failed">Could not load the list. Check the link and that the server is on.</string>
+    <plurals name="setting_my_videos_count">
+        <item quantity="one">%d video, pick one</item>
+        <item quantity="other">%d videos, pick one</item>
+    </plurals>
+    <string name="setting_list_url_title">My video list link</string>
+    <string name="setting_list_url_hint">Link to a videos.json file, e.g. http://homeassistant.local:8123/local/christmas/videos.json</string>
+
 </resources>

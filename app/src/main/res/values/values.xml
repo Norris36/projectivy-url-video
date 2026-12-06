@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 24 h: the video only changes when the user picks a new one (which triggers a refresh) -->
-    <integer name="items_cache_duration_millis">86400000</integer>
+    <!-- 5 min: Projectivy 4.74 ignores the plugin's refresh broadcast, so a short cache makes a newly
+         picked video show up when the current one ends (Projectivy asks again after each video). -->
+    <integer name="items_cache_duration_millis">300000</integer>
     <integer name="update_mode_time_elapsed">1</integer>
     <integer name="update_mode_now_playing_changed">2</integer>
     <integer name="update_mode_card_focused">4</integer>
